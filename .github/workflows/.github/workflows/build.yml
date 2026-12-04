@@ -1,0 +1,55 @@
+name: build-repo
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-14
+    defaults:
+      run:
+        working-directory: jyclone
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Theos toolchain
+        run: |
+          brew install ldid xz
+          git clone --recursive https://github.com/theos/theos.git "$HOME/theos"
+          curl -L -o /tmp/sdk.tar.xz https://github.com/theos/sdks/releases/download/master/iPhoneOS16.5.sdk.tar.xz
+          mkdir -p "$HOME/theos/sdks"
+          tar -xf /tmp/sdk.tar.xz -C "$HOME/theos/sdks"
+          ls "$HOME/theos/sdks"
+
+      - name: Fix source + build deb
+        run: |
+          grep -q 'allocFinger;' Tweak/SpringBoardService.xm || perl -0pi -e 's/(\+ \(instancetype\)shared;\n)/$1- (int32_t)allocFinger;\n/' Tweak/SpringBoardService.xm
+          mkdir -p layout/DEBIAN
+          printf '#!/bin/sh\nlaunchctl load -w /var/jb/Library/LaunchDaemons/com.nian.jyhalld.plist 2>/dev/null\nkillall -9 SpringBoard 2>/dev/null\nexit 0\n' > layout/DEBIAN/postinst
+          printf '#!/bin/sh\nlaunchctl unload /var/jb/Library/LaunchDaemons/com.nian.jyhalld.plist 2>/dev/null\nexit 0\n' > layout/DEBIAN/preinst
+          chmod 755 layout/DEBIAN/postinst layout/DEBIAN/preinst
+          export THEOS="$HOME/theos"
+          export PATH="$THEOS/bin:$PATH"
+          make clean || true
+          make package FINALPACKAGE=1
+          ls -l packages
+
+      - name: Build APT repo
+        run: |
+          chmod +x tools/mkrepo.sh
+          ./tools/mkrepo.sh packages repo "https://chonjixtx.github.io/jy" "念影游戏厅" "念影游戏厅-复刻源"
+          ls -l repo
+
+      - name: Publish to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./jyclone/repo
+          publish_branch: gh-pages
+          force_orphan: true
+          commit_message: "repo build"
