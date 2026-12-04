@@ -1,0 +1,29 @@
+Package: com.nian.jyhall.demo
+Name: JY Demo
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Maintainer: nian
+Author: nian
+Section: Tweaks
+Installed-Size: 4
+Description: Demo package to verify the source end to end.
+Filename: debs/com.nian.jyhall.demo_1.0.0_iphoneos-arm64.deb
+Size: 754
+MD5sum: 393b07d1bca80be44b4fc3f96980fc70
+SHA1: 5214201673b89000185113b107a7fccb5080f9ea
+SHA256: 1f7183a9294776afeb5f83e7ecd6157ea7a71864cfe25b47979f274ac6e4e110
+
+Package: com.nian.jyhall.demo
+Name: JY Demo
+Version: 1.0.0
+Architecture: iphoneos-arm64e
+Maintainer: nian
+Author: nian
+Section: Tweaks
+Installed-Size: 4
+Description: Demo package to verify the source end to end.
+Filename: debs/com.nian.jyhall.demo_1.0.0_iphoneos-arm64e.deb
+Size: 748
+MD5sum: 3250b7594ad7cc0262b422ead7e62d2c
+SHA1: 15a15e448900f35fcf5e2839d225a711c0b81b59
+SHA256: d5a041a9a62be66db4ad75f6aed1167d5ea7cbdc9068a18204305925e3d23765

@@ -1,0 +1,10 @@
+Package: com.nian.jyhall
+Name: 念影游戏厅
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Description: 对标佳影游戏厅2的越狱键鼠映射套件：SpringBoard 悬浮层负责按键映射与悬浮球，backboardd 内注入 Digitizer 触摸事件，daemon 负责配置与守护。
+Maintainer: nian
+Author: nian
+Section: Tweaks
+Depends: firmware (>= 14.0), ellekit
+Tag: purpose::extension
